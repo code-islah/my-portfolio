@@ -1,219 +1,21 @@
 import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { postAnalyticsEvent } from "./utils/analytics";
-
-const rankStats = [
-  { label: "Email", value: "alamin.coder284@gmail.com" },
-  { label: "Location", value: "Bangladesh" },
-  { label: "Birthday", value: "January 5, 1997" },
-  { label: "Freelance", value: "Available" }
-];
-
-const skillTracks = [
-  {
-    stack: "Frontend",
-    rank: "Advanced",
-    signal: "Production UI",
-    tools: ["React", "Responsive CSS", "State UX"]
-  },
-  {
-    stack: "Backend",
-    rank: "Advanced",
-    signal: "API Ownership",
-    tools: ["Node", "Express", "MongoDB"]
-  },
-  {
-    stack: "Product Flow",
-    rank: "Specialized",
-    signal: "MERN Delivery",
-    tools: ["Auth", "Dashboards", "Checkout"]
-  },
-  {
-    stack: "Deployment",
-    rank: "Practiced",
-    signal: "Ship Ready",
-    tools: ["Vercel", "Netlify", "Render"]
-  }
-];
-
-const projects = [
-  {
-    title: "Al Quran",
-    description:
-      "A Quran app with 114 chapters, 6236 verses, audio, bookmarks, and last-read tracking.",
-    tech: "Vanilla HTML, CSS, JS",
-    difficulty: "Featured",
-    image: "/project-images/alQuran.png",
-    liveUrl: "https://quranmajid.netlify.app/",
-    sourceUrl: "https://github.com/code-islah/Al-Quran",
-    caseStudy: {
-      role: "Frontend Developer",
-      challenge:
-        "Users needed a simple Quran experience with fast navigation, audio access, and consistent reading continuity.",
-      solution:
-        "Built a chapter/verse browsing flow with bookmark and last-read persistence to reduce friction between sessions.",
-      impact:
-        "Delivered a lightweight reader that is easier to return to daily and simpler to navigate across all 114 chapters."
-    }
-  },
-  {
-    title: "E-Commerce Platform",
-    description:
-      "A full-stack e-commerce platform with cart, payments, and admin dashboard.",
-    tech: "React, Node.js, MongoDB, Express",
-    difficulty: "Featured",
-    image: "/project-images/tazkiya-store.png",
-    liveUrl: "https://tazkiya-store.vercel.app/",
-    sourceUrl: "https://github.com/code-islah/tazkiya-store",
-    caseStudy: {
-      role: "Full Stack MERN Developer",
-      challenge:
-        "The business required an end-to-end store setup that could manage product catalog, checkout reliability, and admin operations.",
-      solution:
-        "Implemented modular product management, secure checkout flow, and admin-ready dashboard patterns in a unified architecture.",
-      impact:
-        "Created a production-ready commerce foundation that supports both customer conversion flow and internal operations."
-    }
-  },
-  {
-    title: "Inventory Management",
-    description:
-      "Agam-Hisab is a lightweight web app designed to help small business owners manage daily accounts on the go. It works fully offline using the browser's built-in IndexedDB, so your data stays on your device and under your control.",
-    tech: "Vanilla CSS, JS, IndexedDB",
-    difficulty: "Featured",
-    image: "/project-images/agamHisab.png",
-    liveUrl: "https://agamhisab.netlify.app/",
-    sourceUrl: "https://github.com/code-islah/Agam-Hisab",
-    caseStudy: {
-      role: "Frontend and Product Engineer",
-      challenge:
-        "Small business users needed account tracking that works even with unstable internet and no dependency on cloud login.",
-      solution:
-        "Used IndexedDB-first architecture and lightweight UI interactions for true offline bookkeeping on low-resource devices.",
-      impact:
-        "Enabled uninterrupted day-to-day account tracking with local-first reliability and low operational complexity."
-    }
-  },
-  {
-    title: "Learning Platform - Code Islah",
-    description:
-      "A modern web-based learning platform designed to provide structured educational content, helping users learn and explore various topics in an organized and interactive way.",
-    tech: "HTML, CSS, JavaScript",
-    difficulty: "Featured",
-    image: "/project-images/codeIslah.png",
-    liveUrl: "https://codeislah.netlify.app/",
-    sourceUrl: "https://github.com/code-islah/Code-Islah-Official-Website",
-    caseStudy: {
-      role: "Frontend Developer",
-      challenge:
-        "Learners needed structured educational flow instead of scattered static pages.",
-      solution:
-        "Organized content into clear sections and interaction patterns to make progression intuitive and discoverable.",
-      impact:
-        "Improved content discoverability and created a more guided learning journey for new users."
-    }
-  },
-  {
-    title: "Resume Analyzer - with AI",
-    description:
-      "AI Resume Analyzer helps job seekers quickly evaluate how well their resume matches a target role. Instead of manually reviewing formatting, wording, and keyword relevance, users can upload their resume and get an immediate AI-generated breakdown.",
-    tech: "Next.js, React.js, Gemini AI, TailwindCSS & W3Schools",
-    difficulty: "Featured",
-    image: "/project-images/ai-res-anaz.png",
-    liveUrl: "https://resume-analyzer284.vercel.app/",
-    sourceUrl: "https://github.com/alamin-coder284/ai-resume-analyzer.git",
-    caseStudy: {
-      role: "AI Product Builder",
-      challenge:
-        "Job seekers needed actionable resume feedback quickly, without long manual review loops.",
-      solution:
-        "Integrated AI-assisted evaluation pipeline to score role-fit signals and return immediate guidance.",
-      impact:
-        "Reduced resume feedback turnaround from hours to near-instant and improved iteration speed for applicants."
-    }
-  },
-  {
-    title: "Social Media - Bayan-Connector",
-    description:
-      "A modern full-stack social media web application built with React, Node.js, Express, MongoDB, and Socket.IO.",
-    tech: "React.js, Express, Socket.io, Tailwind",
-    difficulty: "Featured",
-    image: "/project-images/bayanConnector.png",
-    liveUrl: "https://bayan-connector.vercel.app/",
-    sourceUrl: "https://github.com/code-islah/bayan-connector",
-    caseStudy: {
-      role: "Full Stack Developer",
-      challenge:
-        "Social product behavior required responsive UI, persistent data, and low-latency interaction patterns.",
-      solution:
-        "Combined React UI architecture with real-time channel updates and scalable REST/service patterns.",
-      impact:
-        "Delivered an interactive social platform prototype with strong baseline for engagement-focused features."
-    }
-  }
-];
-
-const activities = [
-  "Full-Stack MERN Developer Building Scalable Web Applications.",
-  "I create fast, secure, and user-friendly eCommerce and business applications that help companies grow and operate efficiently.",
-  "I'm currently available for freelance work or full-time positions.",
-  "Feel free to reach out if you have any questions or just want to say hi."
-];
-
-const experiences = [
-  {
-    company: "About Me",
-    role: "I'm a Developer passionate about creating amazing digital experiences",
-    period: "Profile",
-    detail:
-      "I'm a self-taught full-stack developer specializing in the MERN stack. I focus on building real-world applications that solve business problems and deliver smooth user experiences."
-  },
-  {
-    company: "About Me",
-    role: "Product-Focused Engineering",
-    period: "Mindset",
-    detail:
-      "I enjoy working on scalable systems, improving performance, and turning ideas into production-ready products."
-  }
-];
-
-const proofSignals = [
-  "50+ deployed features across client and personal products",
-  "End-to-end MERN ownership from UI to API to database",
-  "Production shipping experience with Netlify, Vercel, and Render",
-  "Reusable component and API patterns for faster delivery"
-];
-
-const testimonials = [
-  {
-    quote:
-      "Alamin delivered with speed and professionalism. Communication was clear, and every milestone was completed on time.",
-    by: "Client Feedback",
-    role: "Small Business Founder"
-  },
-  {
-    quote:
-      "Strong implementation quality and thoughtful frontend/backend decisions. Very dependable during iterative changes.",
-    by: "Project Partner",
-    role: "Product Collaborator"
-  }
-];
-
-const certifications = [
-  "MERN Stack Practice Projects",
-  "JavaScript and Modern Frontend Workflow",
-  "REST API and Backend Fundamentals"
-];
-
-const clientLogos = ["Startup Teams", "Small Businesses", "Education Initiatives", "Personal Brands"];
-
-const navItems = [
-  { label: "Home", target: "home" },
-  { label: "About", target: "experience" },
-  { label: "Projects", target: "projects" },
-  { label: "Proof", target: "proof" },
-  { label: "Contact", target: "contact" }
-];
+import {
+  aboutParagraphs,
+  capabilityMap,
+  certifications,
+  experience,
+  focusNotes,
+  moreProjects,
+  navItems,
+  openRoles,
+  primaryStack,
+  profile,
+  profileFacts,
+  projects,
+  skillCategories
+} from "./data/content";
 
 function App() {
   const [formData, setFormData] = useState({
@@ -223,7 +25,6 @@ function App() {
   });
   const [isSending, setIsSending] = useState(false);
   const [feedback, setFeedback] = useState({ type: "", message: "" });
-  const [isValid, setIsValid] = useState(false);
 
   const apiBaseUrl = useMemo(
     () => import.meta.env.VITE_API_BASE_URL || "https://my-portfolio-nmz0.onrender.com",
@@ -331,8 +132,10 @@ function App() {
       <header className="nav-wrap">
         <nav className="nav" aria-label="Primary navigation">
           <a className="brand" href="#home" onClick={() => track("nav_click", { target: "home" })}>
-            <span className="brand-mark">M</span>
-            <span>Md Alamin</span>
+            <span className="brand-mark" aria-hidden="true">
+              M
+            </span>
+            <span>{profile.name}</span>
           </a>
           <div className="nav-links">
             {navItems.map((item) => (
@@ -351,80 +154,99 @@ function App() {
       <main className="dojo-layout">
         <section id="home" className="hero section panel dojo-hero reveal">
           <div>
-            <p className="eyebrow">Interactive portfolio</p>
-            <h1>Hi, I'm Md Alamin</h1>
-            <p className="hero-text">
-              Full-Stack MERN Developer Building Scalable Web Applications.
-            </p>
-            <p className="hero-text">
-              I create fast, secure, and user-friendly eCommerce and business
-              applications that help companies grow and operate efficiently.
-            </p>
+            <p className="eyebrow">Junior full-stack developer</p>
+            <h1>Hi, I&apos;m {profile.name}</h1>
+            <p className="hero-text">{profile.tagline}</p>
+            <p className="hero-text">{profile.summary}</p>
             <div className="hero-actions">
               <a
-                href="#contact"
-                className="btn btn-primary"
-                onClick={() => track("cta_click", { action: "contact" })}
-              >
-                Get In Touch
-              </a>
-              <a
                 href="#projects"
-                className="btn btn-outline"
+                className="btn btn-primary"
                 onClick={() => track("cta_click", { action: "view_projects" })}
               >
                 View Projects
               </a>
+              <a
+                href={profile.github}
+                className="btn btn-outline"
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => track("cta_click", { action: "github" })}
+              >
+                GitHub
+              </a>
+              <a
+                href="#contact"
+                className="btn btn-outline"
+                onClick={() => track("cta_click", { action: "contact" })}
+              >
+                Contact Me
+              </a>
+              <a
+                href={profile.resume}
+                className="btn btn-outline"
+                download
+                onClick={() => track("resume_download", { source: "hero" })}
+              >
+                Resume
+              </a>
             </div>
           </div>
-          <div className="hero-feed" aria-label="Developer activity preview">
-            <div className="feed-topbar">
+          <div className="hero-feed">
+            <div className="feed-topbar" aria-hidden="true">
               <span />
               <span />
               <span />
-              <p>profile.jsx</p>
+              <p>focus.js</p>
             </div>
-            <p className="eyebrow">Live notes</p>
+            <p className="eyebrow">Current focus</p>
             <ul>
-              {activities.map((activity) => (
-                <li key={activity}>{activity}</li>
+              {focusNotes.map((note) => (
+                <li key={note}>{note}</li>
               ))}
             </ul>
           </div>
         </section>
 
-        <aside className="dojo-sidebar reveal">
+        <aside className="dojo-sidebar reveal" aria-label="Profile summary">
           <div className="profile-head">
             <img
               className="avatar-photo"
               src="/project-images/dp.jpg"
-              alt="Md Alamin profile"
+              alt="Portrait of Md Alamin"
+              width="64"
+              height="64"
               loading="eager"
               decoding="async"
             />
             <div>
-              <p className="eyebrow">PROFILE</p>
-              <h2>Md Alamin</h2>
-              <p className="muted">Full-Stack MERN Developer</p>
+              <p className="eyebrow">Profile</p>
+              <h2>{profile.name}</h2>
+              <p className="muted">{profile.role}</p>
             </div>
           </div>
 
+          <p className="availability-pill">
+            <span aria-hidden="true" className="pulse-dot" />
+            Open to junior roles and internships
+          </p>
+
           <div className="stat-grid">
-            {rankStats.map((stat, index) => (
-              <article key={stat.label} style={{ "--reveal-index": index }}>
-                <p>{stat.label}</p>
-                <h3>{stat.value}</h3>
+            {profileFacts.map((fact, index) => (
+              <article key={fact.label} style={{ "--reveal-index": index }}>
+                <p>{fact.label}</p>
+                <h3>{fact.value}</h3>
               </article>
             ))}
           </div>
 
           <div className="rank-panel">
-            <p className="eyebrow">Capability Map</p>
-            {skillTracks.map((item, index) => (
+            <p className="eyebrow">Capability map</p>
+            {capabilityMap.map((item, index) => (
               <div key={item.stack} className="rank-row" style={{ "--reveal-index": index }}>
                 <div className="rank-meta">
                   <span>{item.stack}</span>
-                  <span>{item.rank}</span>
+                  <span>{item.level}</span>
                 </div>
                 <div className="skill-signal">
                   <strong>{item.signal}</strong>
@@ -443,16 +265,16 @@ function App() {
           <section id="availability" className="section availability reveal">
             <div className="availability-card">
               <div>
-                <p className="eyebrow">AVAILABILITY</p>
-                <h2>Open to Full-time Roles and Freelance Projects</h2>
+                <p className="eyebrow">Availability</p>
+                <h2>Currently open to junior software engineering and internship opportunities</h2>
                 <p className="meta-line">
-                  Typical response time: within 24 hours / Preferred roles: MERN Developer, Full Stack Engineer
+                  Junior full-stack, frontend and backend roles / internships / remote friendly
                 </p>
               </div>
               <div className="availability-actions">
                 <a
                   className="btn btn-primary"
-                  href="/resume.pdf"
+                  href={profile.resume}
                   download
                   onClick={() => track("resume_download", { source: "availability" })}
                 >
@@ -460,7 +282,7 @@ function App() {
                 </a>
                 <a
                   className="btn btn-outline"
-                  href="mailto:alamin.coder284@gmail.com"
+                  href={`mailto:${profile.email}`}
                   onClick={() => track("email_click", { source: "availability" })}
                 >
                   Email Directly
@@ -469,61 +291,135 @@ function App() {
             </div>
           </section>
 
+          <section id="about" className="section">
+            <div className="section-heading reveal">
+              <p className="eyebrow">About me</p>
+              <h2>How I got here</h2>
+            </div>
+            <div className="about-copy reveal">
+              {aboutParagraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+              ))}
+            </div>
+          </section>
+
+          <section id="skills" className="section">
+            <div className="section-heading reveal">
+              <p className="eyebrow">Skills</p>
+              <h2>What I work with</h2>
+            </div>
+
+            <div className="primary-stack reveal" aria-label="Primary stack">
+              <p className="eyebrow">Primary stack</p>
+              <div className="primary-stack-chips">
+                {primaryStack.map((tech) => (
+                  <span key={tech}>{tech}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className="skill-grid">
+              {skillCategories.map((category, index) => (
+                <article
+                  key={category.name}
+                  className="skill-card reveal"
+                  style={{ "--reveal-index": index }}
+                >
+                  <div className="card-header">
+                    <h3>{category.name}</h3>
+                    <span>{category.level}</span>
+                  </div>
+                  <p className="meta-line">{category.note}</p>
+                  <div className="tool-chips">
+                    {category.items.map((item) => (
+                      <span key={item.name} className={item.state ? "chip-learning" : undefined}>
+                        {item.name}
+                        {item.state ? ` - ${item.state.toLowerCase()}` : ""}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
           <section id="projects" className="section">
             <div className="section-heading reveal">
-              <p className="eyebrow">MY PROJECTS</p>
+              <p className="eyebrow">My projects</p>
               <h2>Selected Work</h2>
             </div>
             <div className="project-grid">
               {projects.map((project, index) => (
                 <article
-                  key={`${project.title}-${index}`}
+                  key={project.title}
                   className="project-card reveal"
                   style={{ "--reveal-index": index }}
                 >
-                  <img
-                    className="project-image"
-                    src={project.image}
-                    alt={`${project.title} project preview`}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  {project.image ? (
+                    <img
+                      className="project-image"
+                      src={project.image}
+                      alt={`Screenshot of the ${project.title} interface`}
+                      width="960"
+                      height="600"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <div className="project-image project-image-fallback" aria-hidden="true">
+                      <span>{project.title}</span>
+                    </div>
+                  )}
                   <div className="card-header">
                     <h3>{project.title}</h3>
-                    <span>{project.difficulty}</span>
+                    <span>{project.tag}</span>
                   </div>
+                  <p className="project-tagline">{project.tagline}</p>
                   <p>{project.description}</p>
-                  <span>{project.tech}</span>
+                  <p className="project-why">
+                    <strong>Why it matters:</strong> {project.why}
+                  </p>
+                  <div className="tool-chips" aria-label={`${project.title} technologies`}>
+                    {project.tech.map((tech) => (
+                      <span key={tech}>{tech}</span>
+                    ))}
+                  </div>
                   <details className="case-study">
-                    <summary>Case Study</summary>
-                    <p>
-                      <strong>Role:</strong> {project.caseStudy.role}
-                    </p>
-                    <p>
-                      <strong>Challenge:</strong> {project.caseStudy.challenge}
-                    </p>
-                    <p>
-                      <strong>Solution:</strong> {project.caseStudy.solution}
-                    </p>
-                    <p>
-                      <strong>Outcome:</strong> {project.caseStudy.impact}
-                    </p>
+                    <summary>Key technical features</summary>
+                    <ul>
+                      {project.features.map((feature) => (
+                        <li key={feature}>{feature}</li>
+                      ))}
+                    </ul>
+                    {project.extraLinks && (
+                      <div className="extra-links">
+                        {project.extraLinks.map((link) => (
+                          <a key={link.url} href={link.url} target="_blank" rel="noreferrer">
+                            {link.label}
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </details>
                   <div className="project-actions">
-                    <a
-                      className="btn btn-primary project-btn"
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={() => track("project_live_click", { project: project.title })}
-                    >
-                      Live
-                    </a>
+                    {project.liveUrl && (
+                      <a
+                        className="btn btn-primary project-btn"
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Open the live ${project.title} demo`}
+                        onClick={() => track("project_live_click", { project: project.title })}
+                      >
+                        Live
+                      </a>
+                    )}
                     <a
                       className="btn btn-outline project-btn"
                       href={project.sourceUrl}
                       target="_blank"
                       rel="noreferrer"
+                      aria-label={`View the ${project.title} source code on GitHub`}
                       onClick={() => track("project_source_click", { project: project.title })}
                     >
                       Source
@@ -532,75 +428,79 @@ function App() {
                 </article>
               ))}
             </div>
-          </section>
 
-          {isValid && <section id="proof" className="section proof-section">
-            <div className="section-heading reveal">
-              <p className="eyebrow">PROOF SIGNALS</p>
-              <h2>Trust and Delivery Evidence</h2>
-            </div>
-
-            <div className="proof-grid">
-              <article className="proof-card reveal">
-                <h3>Execution Signals</h3>
-                <ul>
-                  {proofSignals.map((signal) => (
-                    <li key={signal}>{signal}</li>
-                  ))}
-                </ul>
-              </article>
-
-              <article className="proof-card reveal" style={{ "--reveal-index": 1 }}>
-                <h3>Testimonials</h3>
-                {testimonials.map((item) => (
-                  <blockquote key={item.quote}>
-                    <p>{item.quote}</p>
-                    <cite>
-                      {item.by} | {item.role}
-                    </cite>
-                  </blockquote>
-                ))}
-              </article>
-
-              <article className="proof-card reveal" style={{ "--reveal-index": 2 }}>
-                <h3>Certifications and Learning</h3>
-                <ul>
-                  {certifications.map((cert) => (
-                    <li key={cert}>{cert}</li>
-                  ))}
-                </ul>
-              </article>
-
-              <article className="proof-card reveal" style={{ "--reveal-index": 3 }}>
-                <h3>Client and Collaboration Types</h3>
-                <div className="logo-cloud" role="list" aria-label="Client collaboration types">
-                  {clientLogos.map((logo) => (
-                    <span key={logo} role="listitem">
-                      {logo}
+            <div className="more-projects reveal">
+              <p className="eyebrow">Also built</p>
+              <ul>
+                {moreProjects.map((project) => (
+                  <li key={project.title}>
+                    <strong>{project.title}</strong>
+                    <span>{project.description}</span>
+                    <span className="more-links">
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Open the live ${project.title} demo`}
+                      >
+                        Live
+                      </a>
+                      <a
+                        href={project.sourceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`View the ${project.title} source code on GitHub`}
+                      >
+                        Source
+                      </a>
                     </span>
-                  ))}
-                </div>
-              </article>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </section>}
+          </section>
 
           <section id="experience" className="section">
             <div className="section-heading reveal">
-              <p className="eyebrow">ABOUT ME</p>
-              <h2>Who I Am</h2>
+              <p className="eyebrow">Experience and professional development</p>
+              <h2>How I have been building experience</h2>
             </div>
             <div className="timeline">
-              {experiences.map((experience, index) => (
+              {experience.map((item, index) => (
                 <article
                   className="timeline-item reveal"
-                  key={experience.role}
+                  key={item.title}
                   style={{ "--reveal-index": index }}
                 >
-                  <h3>{experience.role}</h3>
+                  <div className="card-header">
+                    <h3>{item.title}</h3>
+                    <span>{item.kind}</span>
+                  </div>
                   <p className="meta">
-                    {experience.company} | {experience.period}
+                    {item.org} | {item.period}
                   </p>
-                  <p>{experience.detail}</p>
+                  <p>{item.detail}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="section-heading reveal cert-heading">
+              <p className="eyebrow">Certifications and learning</p>
+              <h2>Structured learning</h2>
+            </div>
+            <div className="cert-grid">
+              {certifications.map((item, index) => (
+                <article
+                  className="cert-card reveal"
+                  key={item.title}
+                  style={{ "--reveal-index": index }}
+                >
+                  <div className="card-header">
+                    <h3>{item.title}</h3>
+                    <span>{item.status}</span>
+                  </div>
+                  <p className="meta">{item.org}</p>
+                  <p>{item.detail}</p>
                 </article>
               ))}
             </div>
@@ -608,15 +508,26 @@ function App() {
 
           <section id="contact" className="section contact">
             <div className="section-heading reveal">
-              <p className="eyebrow">GET IN TOUCH</p>
-              <h2>Send Message</h2>
+              <p className="eyebrow">Get in touch</p>
+              <h2>Let&apos;s talk about a junior role or internship</h2>
+              <p className="meta-line">
+                Currently open to junior software engineering and internship opportunities.
+              </p>
             </div>
+
+            <div className="open-roles reveal" aria-label="Roles I am open to">
+              {openRoles.map((role) => (
+                <span key={role}>{role}</span>
+              ))}
+            </div>
+
             <form className="contact-form reveal" onSubmit={handleSubmit}>
               <label htmlFor="name">Name</label>
               <input
                 id="name"
                 name="name"
                 type="text"
+                autoComplete="name"
                 value={formData.name}
                 onChange={handleChange}
                 required
@@ -627,6 +538,7 @@ function App() {
                 id="email"
                 name="email"
                 type="email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
                 required
@@ -643,9 +555,15 @@ function App() {
               />
 
               <div className="contact-quick-links">
-                <a href="mailto:alamin.coder284@gmail.com">Email</a>
-                <a href="https://wa.me/8801714994157" target="_blank" rel="noreferrer">
+                <a href={`mailto:${profile.email}`}>Email</a>
+                <a href={profile.whatsapp} target="_blank" rel="noreferrer">
                   WhatsApp
+                </a>
+                <a href={profile.github} target="_blank" rel="noreferrer">
+                  GitHub
+                </a>
+                <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                  LinkedIn
                 </a>
               </div>
 
@@ -654,7 +572,9 @@ function App() {
               </button>
 
               {feedback.message && (
-                <p className={`feedback ${feedback.type}`}>{feedback.message}</p>
+                <p className={`feedback ${feedback.type}`} role="status">
+                  {feedback.message}
+                </p>
               )}
             </form>
           </section>
@@ -662,15 +582,35 @@ function App() {
       </main>
 
       <footer className="site-footer reveal">
-        <p>© {new Date().getFullYear()} Md Alamin. All rights reserved.</p>
+        <p>
+          © {new Date().getFullYear()} {profile.name}. All rights reserved.
+        </p>
         <div className="footer-links">
-          <a href="https://github.com/alamin-coder284" aria-label="GitHub">
+          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub profile: code-islah">
             GitHub
           </a>
-          <a href="https://www.linkedin.com/in/alamin284/" aria-label="LinkedIn">
+          <a
+            href={profile.githubSecondary}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Second GitHub profile: alamin-coder284"
+          >
+            GitHub (alt)
+          </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn profile of Md Alamin"
+          >
             LinkedIn
           </a>
-          <a href="https://www.fiverr.com/s/1qyLby6" aria-label="Fiverr">
+          <a
+            href={profile.fiverr}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Fiverr profile of Md Alamin"
+          >
             Fiverr
           </a>
         </div>
@@ -680,4 +620,3 @@ function App() {
 }
 
 export default App;
-
