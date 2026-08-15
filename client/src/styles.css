@@ -150,6 +150,8 @@ a {
 .btn:focus-visible,
 .footer-links a:focus-visible,
 .contact-quick-links a:focus-visible,
+.extra-links a:focus-visible,
+.more-links a:focus-visible,
 .case-study summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -192,7 +194,6 @@ a {
 .panel,
 .availability-card,
 .project-card,
-.proof-card,
 .timeline-item,
 .contact-form,
 .site-footer {
@@ -540,7 +541,6 @@ h3 {
 }
 
 .tool-chips span,
-.logo-cloud span,
 .card-header span {
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -572,25 +572,16 @@ h3 {
   margin: 0;
 }
 
-.project-grid,
-.proof-grid {
+.project-grid {
   display: grid;
   gap: 1rem;
   margin-top: 1rem;
-}
-
-.project-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.proof-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .project-card,
 .timeline-item,
-.contact-form,
-.proof-card {
+.contact-form {
   padding: 1rem;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
@@ -602,8 +593,7 @@ h3 {
 
 .project-card:hover,
 .timeline-item:hover,
-.contact-form:hover,
-.proof-card:hover {
+.contact-form:hover {
   transform: translateY(-5px);
   border-color: rgba(0, 232, 122, 0.34);
   box-shadow: 0 26px 48px rgba(0, 0, 0, 0.42);
@@ -638,9 +628,7 @@ h3 {
 }
 
 .project-card p,
-.timeline-item p,
-.proof-card li,
-.proof-card blockquote p {
+.timeline-item p {
   color: var(--muted-strong);
 }
 
@@ -676,41 +664,243 @@ h3 {
   flex: 1;
 }
 
-.proof-card h3 {
-  margin-bottom: 0.75rem;
-}
-
-.proof-card ul {
-  margin: 0;
-  padding-left: 1rem;
-}
-
-.proof-card li + li {
-  margin-top: 0.45rem;
-}
-
-.proof-card blockquote {
-  margin: 0 0 0.78rem;
-  border-left: 3px solid var(--accent);
-  padding-left: 0.75rem;
-}
-
-.proof-card cite {
+.availability-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.9rem 0 0;
+  border: 1px solid rgba(0, 232, 122, 0.32);
+  border-radius: 999px;
+  background: var(--accent-soft);
   color: var(--accent);
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.76rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.32rem 0.62rem;
 }
 
-.logo-cloud {
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  animation: markPop 2.4s ease-in-out infinite;
+}
+
+.about-copy {
+  max-width: 76ch;
+  margin-top: 1rem;
+}
+
+.about-copy p {
+  margin: 0 0 0.85rem;
+  color: var(--muted-strong);
+}
+
+.about-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.primary-stack {
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(105deg, rgba(0, 232, 122, 0.12), transparent 58%),
+    var(--panel);
+  padding: 0.95rem 1rem;
+}
+
+.primary-stack .eyebrow {
+  margin-bottom: 0.6rem;
+}
+
+.primary-stack-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.primary-stack-chips span {
+  border: 1px solid rgba(0, 232, 122, 0.42);
+  border-radius: 8px;
+  background: var(--panel-raised);
+  color: var(--text);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 0.42rem 0.72rem;
+}
+
+.skill-grid,
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.skill-card,
+.cert-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.skill-card:hover,
+.cert-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 232, 122, 0.34);
+  box-shadow: 0 26px 48px rgba(0, 0, 0, 0.42);
+}
+
+.skill-card .meta-line,
+.cert-card p {
+  color: var(--muted-strong);
+}
+
+.skill-card .tool-chips {
+  margin-top: 0.75rem;
+}
+
+.chip-learning {
+  border-style: dashed !important;
+  color: var(--muted) !important;
+}
+
+.project-tagline {
+  margin: 0.5rem 0 0;
+  color: var(--accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+}
+
+.project-card > p,
+.project-why {
+  margin: 0.6rem 0 0;
+}
+
+.project-why {
+  color: var(--muted) !important;
+  font-size: 0.9rem;
+}
+
+.project-card .tool-chips {
+  margin-top: 0.75rem;
+}
+
+.project-image-fallback {
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(135deg, rgba(0, 232, 122, 0.12), transparent 60%),
+    #11141c;
+}
+
+.project-image-fallback span {
+  color: var(--accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.case-study ul {
+  margin: 0.55rem 0 0;
+  padding-left: 1.05rem;
+}
+
+.case-study li {
+  color: var(--muted-strong);
+  font-size: 0.9rem;
+}
+
+.case-study li + li {
+  margin-top: 0.35rem;
+}
+
+.extra-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+}
+
+.extra-links a,
+.more-links a {
+  color: var(--accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.more-projects {
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 1rem;
+}
+
+.more-projects ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more-projects li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: var(--muted-strong);
+}
+
+.more-projects li + li {
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+.more-links {
+  display: inline-flex;
+  gap: 0.65rem;
+  margin-left: auto;
+}
+
+.open-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.open-roles span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel-raised);
+  color: var(--muted-strong);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  padding: 0.3rem 0.6rem;
+}
+
+.cert-heading {
+  margin-top: 1.8rem;
 }
 
 .timeline {
   display: grid;
   gap: 1rem;
   margin-top: 1rem;
+}
+
+.timeline-item .card-header span {
+  white-space: nowrap;
 }
 
 .meta {
@@ -878,7 +1068,8 @@ h3 {
     grid-template-columns: 1fr 1fr;
   }
 
-  .proof-grid {
+  .skill-grid,
+  .cert-grid {
     grid-template-columns: 1fr;
   }
 
@@ -911,6 +1102,14 @@ h3 {
   .project-grid,
   .stat-grid {
     grid-template-columns: 1fr;
+  }
+
+  .more-links {
+    margin-left: 0;
+  }
+
+  .card-header {
+    flex-wrap: wrap;
   }
 
   .panel {
